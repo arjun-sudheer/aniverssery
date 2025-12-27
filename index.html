@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Anniversary ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container { text-align: center; width: 100%; position: relative; }
+
+    /* 🎁 Gift Box */
+    .gift-box-3d {
+      width: 160px; height: 120px;
+      background: linear-gradient(145deg, #ff4d6d, #e63950);
+      position: relative; margin: auto;
+      cursor: pointer; border-radius: 8px;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.25);
+      transform-style: preserve-3d;
+      transition: transform 0.8s ease;
+      z-index: 10;
+    }
+
+    .lid {
+      position: absolute; width: 100%; height: 40px;
+      background: linear-gradient(145deg, #ff8fab, #ff5d8f);
+      top: -40px; left: 0; border-radius: 8px 8px 4px 4px;
+      transform-origin: bottom; transition: transform 0.8s ease;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+
+    .ribbon-vertical { position: absolute; width: 20px; height: 100%; background: #ffd166; left: 50%; transform: translateX(-50%); }
+    .ribbon-horizontal { position: absolute; height: 20px; width: 100%; background: #ffd166; top: 45%; transform: translateY(-50%); }
+    .bow { position: absolute; top: -55px; left: 50%; transform: translateX(-50%); }
+    .bow span { display: inline-block; width: 22px; height: 14px; background: #ffd166; border-radius: 50%; }
+    .bow span:first-child { transform: rotate(25deg); }
+    .bow span:last-child { transform: rotate(-25deg); }
+
+    .gift-box-3d.open { transform: scale(1.1) rotateX(10deg); }
+    .gift-box-3d.open .lid { transform: rotateX(120deg); }
+
+    /* ❤️ Hearts */
+    .heart {
+      position: absolute; width: 15px; height: 15px; background: red;
+      transform: rotate(45deg); animation: float 6s infinite;
+    }
+    .heart::before, .heart::after {
+      content: ''; width: 15px; height: 15px; background: red; border-radius: 50%; position: absolute;
+    }
+    .heart::before { top: -7px; left: 0; }
+    .heart::after { left: -7px; top: 0; }
+
+    @keyframes float {
+      0% { bottom: -10%; opacity: 0; }
+      50% { opacity: 1; }
+      100% { bottom: 110%; opacity: 0; }
+    }
+
+    /* ❓ Quiz */
+    .quiz {
+      display: none; margin: 30px auto; background: white;
+      padding: 20px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      max-width: 300px; position: relative; z-index: 20;
+    }
+    .options button {
+      display: block; width: 100%; margin: 8px 0; padding: 10px;
+      border: none; border-radius: 8px; background: #ffd6e8;
+      cursor: pointer; font-size: 14px; transition: 0.3s;
+    }
+    .options button:hover { background: #ff8fab; color: white; }
+
+    /* 📸 Photo Section */
+    #photoGallery {
+      display: none; margin-top: 20px; 
+      justify-content: center; flex-wrap: wrap; gap: 15px;
+      animation: fadeIn 1.5s ease;
+    }
+    .photo-card {
+      background: white; padding: 10px 10px 30px 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transform: rotate(calc(-5deg + (10deg * var(--i))));
+      transition: 0.4s; width: 120px;
+    }
+    .photo-card:hover { transform: rotate(0) scale(1.2); z-index: 100; }
+    .photo-card img { width: 120px; height: 120px; object-fit: cover; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+<audio id="openSound"><source src="open.mp3" type="audio/mpeg"></audio>
+<audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+<div class="container">
+  <h1 id="titleText">Click the Gift 🎁</h1>
+
+  <div class="gift-box-3d" id="giftBox">
+    <div class="lid"></div>
+    <div class="ribbon-vertical"></div>
+    <div class="ribbon-horizontal"></div>
+    <div class="bow"><span></span><span></span></div>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h2 id="question"></h2>
+    <div class="options" id="options"></div>
+    <div id="message" style="margin-top:10px; color:#ff4d6d; font-weight:bold;"></div>
+  </div>
+
+  <div id="photoGallery">
+    <!-- ADD YOUR IMAGE PATHS HERE -->
+    <div class="photo-card" style="--i:1"><img src="./photo1.jpeg"></div>
+    <div class="photo-card" style="--i:2"><img src="./photo2.jpeg"></div>
+    <div class="photo-card" style="--i:3"><img src="./photo3.jpeg"></div>
+    <div class="photo-card" style="--i:4"><img src="./photo4.jpeg"></div>
+    <div style="width: 100%; margin-top: 20px;">
+        <h2 style="color: #ff4d6d;">Happy Anniversary ❤️</h2>
+        <p>Every moment with you is my favorite.we will be together forever</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ❤️ Hearts Generator */
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }, 500);
+
+  /* ❓ Quiz Logic */
+  const quizData = [
+    {
+      q: "What happened on 17th?",
+      o: ["nothing", "jingalalahuduhudu", "movie date", "fighted"],
+      a: "jingalalahuduhudu",
+      s: "You remembered kochu kaliiiii ❤️"
+    },
+    {
+      q: "When did we propose?",
+      o: ["26", "28", "17", "21"],
+      a: "28",
+      s: "Will never forget that day 😘"
+    },
+    {
+      q: "What do I love most about you?",
+      o: ["Smile", "Care", "boobiess", "Your Heart"],
+      a: "boobiess",
+      s: "I was joking! I love EVERYTHING about you 💕"
+    }
+  ];
+
+  let current = 0;
+  const giftBox = document.getElementById("giftBox");
+  const quiz = document.getElementById("quiz");
+  const photoGallery = document.getElementById("photoGallery");
+
+  giftBox.addEventListener("click", () => {
+    giftBox.classList.add("open");
+    document.getElementById("openSound").play();
+    
+    setTimeout(() => {
+      document.getElementById("bgMusic").volume = 0.5;
+      document.getElementById("bgMusic").play();
+      giftBox.style.display = "none";
+      document.getElementById("titleText").style.display = "none";
+      quiz.style.display = "block";
+      loadQuestion();
+    }, 1000);
+  });
+
+  function loadQuestion() {
+    const data = quizData[current];
+    document.getElementById("question").textContent = data.q;
+    document.getElementById("message").textContent = "";
+    const optionsEl = document.getElementById("options");
+    optionsEl.innerHTML = "";
+
+    data.o.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (opt === data.a) {
+          document.getElementById("message").textContent = data.s;
+          current++;
+          setTimeout(() => {
+            if (current < quizData.length) loadQuestion();
+            else finishQuiz();
+          }, 2000);
+        } else {
+          document.getElementById("message").textContent = "Oops 😅 Try again, my love!";
+        }
+      };
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  function finishQuiz() {
+    quiz.style.display = "none";
+    photoGallery.style.display = "flex";
+  }
+</script>
+
+</body>
+</html>
